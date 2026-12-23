@@ -16,6 +16,16 @@ jobs:
     steps:
       - name: Получить код
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Сверить тег с версией приложения
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content -Raw -LiteralPath Switcher.csproj)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_NAME -cne "v$version") {
+            throw "Тег релиза должен совпадать с версией проекта v$version"
+          }
 
       - name: Установить .NET
         uses: actions/setup-dotnet@v4
@@ -43,6 +53,10 @@ jobs:
             exit $p.ExitCode
           }
 
+      - name: Проверить очистку в изолированной папке
+        shell: pwsh
+        run: ./tools/Test-Cleanup.ps1
+
       - name: Создать SHA256
         shell: pwsh
         run: |
@@ -61,3 +75,7 @@ jobs:
             ".\publish\win-x64\Switcher.exe.sha256#Switcher-win-x64.exe.sha256" `
             --title $tag `
             --notes "Готовая single-file сборка Switcher для Windows x64."
+
+      - name: Очистить рабочую папку после создания релиза
+        shell: pwsh
+        run: ./tools/Clear-SwitcherBuilds.ps1

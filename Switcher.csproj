@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);node_modules/**;publish/**</DefaultItemExcludes>
     <ApplicationIcon>Switcher.ico</ApplicationIcon>
     <AssemblyName>Switcher</AssemblyName>
     <RootNamespace>Switcher</RootNamespace>
@@ -21,4 +22,8 @@
     <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
   </ItemGroup>
 
+  <Target Name="VerifyAndCleanSwitcher" AfterTargets="Publish"
+          Condition="'$(OS)' == 'Windows_NT' and '$(Configuration)' == 'Release' and '$(GITHUB_ACTIONS)' != 'true' and '$([MSBuild]::NormalizeDirectory($(PublishDir)))' == '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), publish, win-x64))'">
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\tools\Clear-SwitcherBuilds.ps1&quot;" />
+  </Target>
 </Project>

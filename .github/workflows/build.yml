@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - "intent/**/*.work.bvc"
+      - "intent/index.bvc"
+      - ".work-graph/**"
       - "*.md"
       - "docs/**/*.md"
       - ".github/*.md"
@@ -16,6 +19,9 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
+      - "intent/**/*.work.bvc"
+      - "intent/index.bvc"
+      - ".work-graph/**"
       - "*.md"
       - "docs/**/*.md"
       - ".github/*.md"
@@ -25,6 +31,9 @@ on:
       - ".work.bvc/**"
       - ".workgraph/**"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -39,6 +48,8 @@ jobs:
     steps:
       - name: Получить код
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Установить .NET
         uses: actions/setup-dotnet@v4
@@ -68,6 +79,10 @@ jobs:
           if ($p.ExitCode -ne 0) {
             exit $p.ExitCode
           }
+
+      - name: Проверить очистку в изолированной папке
+        shell: pwsh
+        run: ./tools/Test-Cleanup.ps1
 
       - name: Загрузить exe как артефакт
         uses: actions/upload-artifact@v4
