@@ -34,7 +34,7 @@ function resolveMcpModule(installRoot) {
       // try next
     }
   }
-  throw new Error('workgraph-mcp entry не найден — npm install -D @work-graph/mcp');
+  throw new Error('Не найден сервер Work Graph в пакете @work-graph/cli. Выполните npm ci.');
 }
 
 const installRoot = resolveInstallRoot();

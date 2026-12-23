@@ -1,0 +1,55 @@
+#Задача_cleanup_after_publish<[
+Базис:
+  На ПК остаются старые сборки и временные файлы
+Вектор:
+  Проверять релиз перед очисткой
+Цель:
+  Сохранить актуальную версию и пользовательские данные
+Проверки:
+  Тест очистки и отказа
+  Проверка публикации локально
+Анализ:
+  Зачем:
+  На ПК остаются старые сборки и временные файлы
+  Контекст: Проверять релиз перед очисткой
+  Когда:
+  Можно начинать, когда оператор перевёл задачу в ready.
+  Готово, когда:
+  Сохранить актуальную версию и пользовательские данные
+Решение:
+  Вердикт:
+  полезно
+  Можно брать в работу после перевода в ready.
+
+Метки:
+  work.closed_at: 2026-12-21T08:28:23.564Z
+  work.write.run_id: mcp-claim-cleanup-after-publish-1797809370711
+  atom.profile: work_item
+  migration.strategy: rebuild
+  trace.status: pending
+  work.analysis.at: 2026-12-20T23:29:30.378Z
+  work.analysis.source: create_work_item
+  work.decision.at: 2026-12-20T23:29:30.378Z
+  work.decision.verdict: useful
+  work.department: agent-platform
+  work.id: cleanup-after-publish
+  work.next_action: Проверить точки публикации
+  work.owner_role: codex
+  work.pipeline_stage: decided
+  work.priority: medium
+  work.risk: medium
+  work.status: done
+  work.target_files: tools/Clear-SwitcherBuilds.ps1, tools/Test-Cleanup.ps1, .github/workflows/release.yml, Switcher.csproj, AGENTS.md
+  work.title: Очистка Switcher после успешной публикации
+  work.updated_by: workgraph-mcp
+  work.write.at: 2026-12-21T08:28:23.566Z
+  work.write.operation: complete
+
+Свидетельства:
+  - claim: cleanup-after-publish via WorkGraph MCP
+  - dotnet publish -c Release --no-restore -r win-x64 -o .\publish\win-x64 -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false exit 0
+  - {"type":"test","command":"dotnet publish -c Release --no-restore -r win-x64 -o .\\publish\\win-x64 -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false","exitCode":0,"status":"succeeded","taskId":"cleanup-after-publish","cmd":"dotnet publish -c Release --no-restore -r win-x64 -o .\\publish\\win-x64 -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false","summary":"dotnet publish -c Release --no-restore -r win-x64 -o .\\publish\\win-x64 -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false exitCode=0"}
+  - powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-Cleanup.ps1 exit 0
+  - {"type":"test","command":"powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-Cleanup.ps1","exitCode":0,"status":"succeeded","taskId":"cleanup-after-publish","cmd":"powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-Cleanup.ps1","summary":"powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-Cleanup.ps1 exitCode=0"}
+  - Локальная публикация и удаление Release проверены. Windows PowerShell и pwsh, тесты отказа и очистки пройдены. Проверены режимы Installed и GITHUB_ACTIONS локально. Публикации на GitHub не было.
+]>

@@ -6,7 +6,9 @@
 Цель:
   Provide a deterministic inventory of canonical intent tree task files without changing current backlog compatibility.
 WorkItems:
+  - cleanup-after-publish: intent/system/runtime/work/cleanup-after-publish.work.bvc
   - integrate-workgraph-codex: intent/system/runtime/work/integrate-workgraph-codex.work.bvc
+  - review-switcher-runtime-20261224: intent/system/runtime/work/review-switcher-runtime-20261224.work.bvc
 
 Метки:
   atom.profile: trace

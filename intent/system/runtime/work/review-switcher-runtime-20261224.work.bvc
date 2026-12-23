@@ -1,0 +1,57 @@
+#Задача_review_switcher_runtime_20261224<[
+Базис:
+  Запрос владельца на проверку всего проекта и обслуживание Git. Ввод теряет связь с фокусом, журнал сохраняется с каждым словом, установщик не проверяет загрузку.
+Вектор:
+  Укрепить границы ввода и обновления, сократить операции в фоне, улучшить WinForms и регрессионные проверки.
+Цель:
+  Сохранены основные сценарии, настройки и обновление защищены, сборка и проверки проходят без выпуска релиза.
+Проверки:
+  Сборка Release Windows x64 и самопроверка
+  Проверка зависимостей и интерфейса без рабочей установки
+  Проверка Git diff и объединённых веток
+Анализ:
+  Зачем:
+  Запрос владельца на проверку всего проекта и обслуживание Git. Ввод теряет связь с фокусом, журнал сохраняется с каждым словом, установщик не проверяет загрузку.
+  Контекст: Укрепить границы ввода и обновления, сократить операции в фоне, улучшить WinForms и регрессионные проверки.
+  Когда:
+  Можно начинать, когда оператор перевёл задачу в ready.
+  Готово, когда:
+  Сохранены основные сценарии, настройки и обновление защищены, сборка и проверки проходят без выпуска релиза.
+Решение:
+  Вердикт:
+  полезно
+  Можно брать в работу после перевода в ready.
+
+Метки:
+  work.closed_at: 2026-12-23T23:42:47.745Z
+  work.write.run_id: mcp-claim-review-switcher-runtime-20261224-1798066746729
+  atom.profile: work_item
+  migration.strategy: rebuild
+  trace.status: pending
+  work.analysis.at: 2026-12-23T22:59:02.858Z
+  work.analysis.source: create_work_item
+  work.decision.at: 2026-12-23T22:59:02.858Z
+  work.decision.verdict: useful
+  work.department: agent-platform
+  work.id: review-switcher-runtime-20261224
+  work.next_action: Проверить ввод, хранение данных, WinForms, зависимости и выпуск.
+  work.owner_role: codex
+  work.pipeline_stage: decided
+  work.priority: high
+  work.risk: high
+  work.status: done
+  work.target_files: Program.cs, FeaturePack.cs, SettingsStore.cs, Updates.cs, UpdateSelfTests.cs, RuntimeSelfTests.cs, README.md, .github/workflows/build.yml, package-lock.json
+  work.title: Ревизия Switcher, защита ввода, обновлений и настроек, ускорение интерфейса
+  work.updated_by: workgraph-mcp
+  work.write.at: 2026-12-23T23:42:47.751Z
+  work.write.operation: complete
+
+Свидетельства:
+  - Проверены текущий main и прошлые карточки. Предыдущая локальная настройка очистки учитывается отдельно.
+  - Временная копия Windows PowerShell. Проверены замена EXE с кириллицей и спецсимволами, откат при неверной сумме и сохранение постороннего файла при удалении. Изолированные FeaturePackSelfTests прошли без предупреждений. На 1321 правиле и 50000 поисков одинаковые 25000 совпадений, перебор 584 мс и индекс 14 мс. Четыре локальные ветки и ветка слитого PR 1 сняты после сверки деревьев.
+  - Release Windows x64 со строгими предупреждениями. Самопроверка single-file (51761857 байт) и изолированный Test-Cleanup.ps1 завершились с кодом 0. Проверены 9 вкладок WinForms в обеих темах при 175%, черновики, работа скрытых вкладок, фильтры и установка без включения перехвата ввода. NuGet не сообщил об уязвимых пакетах.
+  - {"type":"test","command":"dotnet publish -c Release -r win-x64; Switcher.exe --self-test; tools/Test-Cleanup.ps1","exitCode":0,"status":"succeeded","taskId":"review-switcher-runtime-20261224","cmd":"dotnet publish -c Release -r win-x64; Switcher.exe --self-test; tools/Test-Cleanup.ps1","summary":"dotnet publish -c Release -r win-x64; Switcher.exe --self-test; tools/Test-Cleanup.ps1 exitCode=0"}
+  - Исправлен lock-файл. В начальном npm audit было 15 замечаний, после обновления локальных зависимостей их число снизилось до нуля. Work Graph doctor ok, list_tools и запись структурированной проверки по MCP прошли. Git diff --check без ошибок.
+  - {"type":"test","command":"npm audit --audit-level=low --package-lock-only","exitCode":0,"status":"succeeded","taskId":"review-switcher-runtime-20261224","cmd":"npm audit --audit-level=low --package-lock-only","summary":"npm audit --audit-level=low --package-lock-only exitCode=0"}
+  - Проверены сборка, изолированные сценарии, интерфейс и зависимости. Без установки на ПК и выпуска нового релиза.
+]>

@@ -9,6 +9,12 @@
   },
   "devDependencies": {
     "@work-graph/cli": "0.2.26",
-    "@work-graph/mcp": "0.2.21"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "mermaid": {
+      "katex": "0.19.1"
+    }
   }
 }
