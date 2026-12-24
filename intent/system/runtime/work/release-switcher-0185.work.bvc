@@ -1,0 +1,58 @@
+#Задача_release_switcher_0185<[
+Базис:
+  Владелец поручил выпустить и установить обновление после ревизии Switcher.
+  Опубликованная версия и установленное приложение остаются на 0.18.4, а исправления уже прошли проверку в основной ветке.
+Вектор:
+  Проверить новую версию на точном коммите и опубликовать тег и файлы через GitHub Actions.
+  Сверить суммы, обновить установленную копию с возможностью отката и проверить штатную очистку.
+Цель:
+  Релиз доступен на GitHub, на этом ПК запускается его проверенный исполняемый файл, сохранены настройки и автозапуск.
+Проверки:
+  Локальная сборка и самотестирование
+  Сборка по ручному запуску и выпуск тега v0.18.5
+  SHA-256, запуск, автозапуск и штатная очистка
+Анализ:
+  Зачем:
+  Владелец поручил выпустить и установить обновление после ревизии Switcher.
+  Контекст: Опубликованная версия и установленное приложение остаются на 0.18.4, а исправления уже прошли проверку в основной ветке.
+  Когда:
+  Можно начинать, когда оператор перевёл задачу в ready.
+  Готово, когда:
+  Релиз доступен на GitHub, на этом ПК запускается его проверенный исполняемый файл, сохранены настройки и автозапуск.
+Решение:
+  Вердикт:
+  полезно
+  Можно брать в работу после перевода в ready.
+
+Метки:
+  work.closed_at: 2026-12-24T00:53:11.780Z
+  work.write.run_id: mcp-claim-release-switcher-0185-1798071627442
+  atom.profile: work_item
+  migration.strategy: rebuild
+  trace.status: pending
+  work.analysis.at: 2026-12-24T00:20:27.270Z
+  work.analysis.source: create_work_item
+  work.decision.at: 2026-12-24T00:20:27.270Z
+  work.decision.verdict: useful
+  work.department: agent-platform
+  work.id: release-switcher-0185
+  work.next_action: Проверить версию и сборку v0.18.5.
+  work.owner_role: codex
+  work.pipeline_stage: decided
+  work.priority: high
+  work.risk: medium
+  work.status: done
+  work.target_files: Switcher.csproj
+  work.title: Выпуск и локальная установка Switcher v0.18.5
+  work.updated_by: workgraph-mcp
+  work.write.at: 2026-12-24T00:53:11.782Z
+  work.write.operation: complete
+
+Свидетельства:
+  - Подтверждены версия 0.18.4 на ПК и GitHub, синхронный main и разрешение владельца.
+  - Сборка Release без предупреждений, самопроверка 0. GitHub Actions на 92cda4ebc910a8f6aa1cf6bf294b6623029f18a8 прошли целиком, включая самопроверку и изолированную очистку. Push 51472247376, ручная проверка 51472604391.
+  - {"type":"test","command":"dotnet build Switcher.csproj -c Release --no-restore -warnaserror; Switcher.exe --self-test","exitCode":0,"status":"succeeded","taskId":"release-switcher-0185","cmd":"dotnet build Switcher.csproj -c Release --no-restore -warnaserror; Switcher.exe --self-test","summary":"dotnet build Switcher.csproj -c Release --no-restore -warnaserror; Switcher.exe --self-test exitCode=0"}
+  - Локальные проверки публикации прошли на чистом коммите 92cda4e, включая тест очистки. В профиле Switcher отключено переиспользование компилятора во избежание блокировки временных библиотек. Тег v0.18.5 опубликован, выпуск для Windows x64 завершён успешно. GitHub Actions 51475305858.
+  - Файл Switcher.exe из стабильного релиза v0.18.5 совпал с SHA-256 GitHub и контрольным файлом (f3ec42115ebdc19726862b56a089efff87ed5e99bd0bd12d6f4485718369bb5d, 51861455 байт). Самотестирование загруженной и установленной копий успешно. Подтверждены версия 0.18.5.0, единственный работающий экземпляр, сохранность настроек, ярлыка и автозапуска. Clear-SwitcherBuilds.ps1 -Installed завершился успешно, временные файлы и предыдущая локальная сборка удалены, история GitHub Releases сохранена.
+  - Стабильный релиз v0.18.5 опубликован и установлен. После очистки повторно сверены работающий процесс, SHA-256 и доступность текущего и предыдущего релизов.
+]>

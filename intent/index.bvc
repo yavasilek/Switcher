@@ -8,6 +8,7 @@
 WorkItems:
   - cleanup-after-publish: intent/system/runtime/work/cleanup-after-publish.work.bvc
   - integrate-workgraph-codex: intent/system/runtime/work/integrate-workgraph-codex.work.bvc
+  - release-switcher-0185: intent/system/runtime/work/release-switcher-0185.work.bvc
   - review-switcher-runtime-20261224: intent/system/runtime/work/review-switcher-runtime-20261224.work.bvc
 
 Метки:
